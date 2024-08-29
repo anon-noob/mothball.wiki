@@ -65,7 +65,7 @@ Comments are delimited by the `#` symbol. Anything between them will be ignored 
 ## Types of Functions
 There are 4 types of functions.
 
-1. **Movement Functions**: The most important and most frequently used functions. These functions 
+1. [**Movement Functions**](<https://github.com/anon-noob/mothball/wiki/Movement-Functions#movement-functions>): The most important and most frequently used functions. These functions 
  simply move the player.
 2. **Output Functions**: These functions output information, such as the current position or speed.
 3. **Setters**: These functions set the player's attribute at that tick, for example speed, position, and angle.
