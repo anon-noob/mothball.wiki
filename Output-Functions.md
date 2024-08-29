@@ -12,7 +12,7 @@ Most output functions share these two arguments.
 |zero|float|0|If `zero` is 0, then the function will output a number, call it `x`. If `zero` is a nonzero number, then the function will output as an expression (`zero + (x - zero)`) For example, if the output is `2.89`, then setting `zero = 3` outputs `3 - 0.11`|
 |label|str|usually the name of the function|Mothball outputs in the form `label: number_or_expression`. Typically, the label's default value is the function's name, but you can change it to suit your purpose.|
 
-YOu do not need to do anything extra to tell Mothball that an argument is a string. It will automatically detect it for you. For example, when running `outz(2.5, 3)`, Mothball will know that the `2.5` is a float and the `3` is a string.
+You do not need to do anything extra to tell Mothball that an argument is a string. It will automatically detect it for you. For example, when running `outz(2.5, 3)`, Mothball will know that the `2.5` is a float and the `3` is a string.
 
 ## Conversion Formulas for Blocks, Displacement, and Momentum
 In game, we might measure things with different units in order to keep the numbers nicer. For example, when we say "1 block momentum 4 block jump", what it actually means is "1.6 on momentum, 3.4 on jump", both numbers being in terms of displacement.
@@ -133,3 +133,17 @@ outvx(
 ```
 
 Outputs the player's X velocity.
+
+## Println
+```py
+# Other Aliases: print
+println(
+  string: str = "\n"
+)
+```
+
+Prints `string` to the output, particularly useful for organizing and detailing your outputs. `println` will always end with a newline.
+
+To print commas, place a `\` before the comma. For example, `print(hey\, u cute)`
+
+Because this is a discord bot, pings are disabled amd links will not print. Additionally, you cannot use this function too many times inside the `repeat` function.
