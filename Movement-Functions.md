@@ -24,11 +24,15 @@ If no value is provided to arguments that default to `None`, then it will use th
 
 It is important to understand that the arguments `rotation`, `slip`, `speed`, and `slow` does NOT update the default attributes. For example, `slow(1) walk sprint(slow=0) sneak` is equivalent to walk(slow=1) sprint sneak(slow=1)`.
 
-### Appending Inputs
-All movement functions can be appended with inputs using the syntax `function.inputs` where `inputs` is a combination of `wasd`. For example, `walk.sd`
+### Prepending Negatives and Appending Inputs
+All movement functions can be appended with inputs using the syntax `function.inputs` where `inputs` is a combination of `wasd`. For example, `walk.sd`.
 
-> #### A Suggestion on Appending Inputs
+All movement functions can also be prepended with `-` using the syntax `-function.inputs` which will invert `inputs`. For example, `-walk.sd` is equivalent to `walk.wa`.
+
+> #### A Suggestion on Prepending and Appending
 > We recommend not appending inputs when using the 45 variants of functions for the sake of clarity. So please try to avoid typing `walk45.sd`.
+> 
+> We also recommend only prepending a function with `-` if its equivalent is a function with `s` as its appended input. This is also for the sake of clarity.
 
 ## Walk
 ```py
