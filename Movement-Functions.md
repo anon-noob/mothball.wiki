@@ -116,7 +116,7 @@ sneakair(
 ## Sneaksprintair (1.14+ Only)
 ```py
 # Other Aliases: snsa
-sneakair(
+sneaksprintair(
   duration: int = 1,
   rotation: float = None
 )
@@ -174,7 +174,7 @@ After jump, the player is airborn. Equivalent to `snj(1) sna(duration - 1)`.
 ## Sneaksprintjump (1.14+ Only)
 ```py
 # Other Aliases: snsj
-sneakjump(
+sneaksprintjump(
   duration: int = 1,
   rotation: float = None,
   *
