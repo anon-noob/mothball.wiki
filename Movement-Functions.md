@@ -36,7 +36,7 @@ All movement functions can be appended with inputs using the syntax `function.in
 walk(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -49,7 +49,7 @@ walk(
 sprint(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -62,7 +62,7 @@ sprint(
 sneak(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -75,7 +75,7 @@ sneak(
 sneaksprint(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -130,7 +130,7 @@ In game, the player must be sprinting on the tick before they sneak in order to 
 walkjump(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -145,7 +145,7 @@ After jump, the player is airborn. Equivalent to `wj(1) wa(duration - 1)`.
 walkjump(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -177,7 +177,7 @@ After jump, the player is airborn. Equivalent to `snj(1) sna(duration - 1)`.
 sneaksprintjump(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -194,7 +194,7 @@ The 45 variant `sneaksprintjump45` or `snsj45` maximizes distance by jumping wit
 sprintstrafejump(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -246,5 +246,49 @@ sneaksprintwater(
 ```
 
 In game, the player must be sprinting on the tick before they sneak in order to be able to `sneaksprint`.
+
+## Stop
+```py
+# Other Aliases: st
+stop(
+  duration: int = 1,
+  *,
+  slip: int = None
+)
+```
+
+The player does not input any movement keys `wasd` for `duration` ticks while on the ground.
+
+## Stopair
+```py
+# Other Aliases: sta
+stopair(
+  duration: int = 1,
+)
+```
+
+The player does not input any movement keys `wasd` for `duration` ticks while airborne.
+
+## Stopjump
+```py
+# Other Aliases: stj
+stopjump(
+  duration: int = 1,
+  *,
+  slip: float = None
+)
+```
+
+The player jumps and does not input any movement keys `wasd` for `duration` ticks. `stj(duration)` is equivalent to `stj sta(duration - 1)`. It is also equivalent to `st sta(duration - 1)`.
+
+## Stopwater
+```py
+# Other Aliases: stwt
+stopwater(
+  duration: int = 1
+)
+```
+
+The player does not input any movement keys `wasd` for `duration` ticks while inside water.
 
 > (More functions are coming!)
