@@ -72,7 +72,7 @@ sneak(
 ## Sneaksprint (1.14+ only)
 ```py
 # Other Aliases: sns
-sneak(
+sneaksprint(
   duration: int = 1,
   rotation: float = None,
   *
@@ -206,3 +206,45 @@ After jump, the player is airborn. Equivalent to `stfj(1) sa(duration - 1)`.
 This function finds the best jump angle to maximize distance when sprint jumping with `w` AND strafe (which is weaker than sprint jumping with just `w`).
 
 `stfj(1)` is equivalent to `stfj45(1)`, and `stfj45(duration)` is equivalent to `stfj45(1) sa45(duration-1)`.
+
+## Walkwater
+```py
+# Other Aliases: wwt, water, wt 
+walkwater(
+  duration: int = 1,
+  rotation: float = None
+)
+```
+
+## Sprintwater
+```py
+# Other Aliases: swt
+sprintwater(
+  duration: int = 1,
+  rotation: float = None
+)
+```
+
+`walkwater` and `sprintwater` are equivalent, but beware of sprint air delay when exiting water.
+
+## Sneakwater
+```py
+# Other Aliases: snwt
+sneakwater(
+  duration: int = 1,
+  rotation: float = None
+)
+```
+
+## Sneaksprintwater (1.14+ Only)
+```py
+# Other Aliases: snswt
+sneaksprintwater(
+  duration: int = 1
+  rotation: float = None
+)
+```
+
+In game, the player must be sprinting on the tick before they sneak in order to be able to `sneaksprint`.
+
+> (More functions are coming!)
