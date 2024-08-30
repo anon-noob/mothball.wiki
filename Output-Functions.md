@@ -134,6 +134,16 @@ outvx(
 
 Outputs the player's X velocity.
 
+## Macro
+```py
+# No Other Alias
+macro(
+  name: str = "a"
+)
+```
+
+Outputs an MPK mod macro named `name.csv`. This does NOT support the creation of cyv client macros. 
+
 ## Println
 ```py
 # Other Aliases: print
