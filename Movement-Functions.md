@@ -190,7 +190,7 @@ sneaksprintjump(
 
 After jump, the player is airborn. Equivalent to `snsj(1) snsa(duration - 1)`.
 
-The 45 variant `sneaksprintjump45` or `snsj45` maximizes distance by jumping with `w` AND strafe as well as finding the best jump angle, followed by 45 strafing as normal in midair.
+The 45 variant `sneaksprintjump45` or `snsj45` finds the best jump angle to maximize distance when sprint jumping with `w` AND strafe as this is actually stronger than jumping straight with just `w`.
 
 ## Sprintstrafejump
 ```py
