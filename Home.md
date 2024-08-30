@@ -69,4 +69,4 @@ There are 4 types of functions.
  simply move the player.
 2. [**Output Functions**](<https://github.com/anon-noob/mothball/wiki/Output-Functions#output-functions>): These functions output information, such as the current position or speed.
 3. [**Setters**](<https://github.com/anon-noob/mothball/wiki/Setters#setters>): These functions set the player's attribute at that tick, for example speed, position, and angle.
-4. **Calculation Functions**: These functions perform calculations other than movement, for example, finding the minimum speed required to land a jump.
+4. [**Calculators**](<https://github.com/anon-noob/mothball/wiki/Calculators#calculators>): These functions perform calculations other than movement, for example, finding the minimum speed required to land a jump.
