@@ -1,4 +1,4 @@
-# Welcome to the mothball wiki!
+# Welcome to the Mothball Wiki!
 
 Mothball is a discord bot but also a powerful tool to calculate Minecraft movement with high precision without having to open Minecraft. In particular, Mothball is used in parkour, from running quick calculations to strategizing difficult jumps. To run Mothball calculations, first add it to your desired discord server!
 
@@ -68,5 +68,5 @@ There are 4 types of functions.
 1. [**Movement Functions**](<https://github.com/anon-noob/mothball/wiki/Movement-Functions#movement-functions>): The most important and most frequently used functions. These functions 
  simply move the player.
 2. [**Output Functions**](<https://github.com/anon-noob/mothball/wiki/Output-Functions#output-functions>): These functions output information, such as the current position or speed.
-3. **Setters**: These functions set the player's attribute at that tick, for example speed, position, and angle.
+3. [**Setters**](<https://github.com/anon-noob/mothball/wiki/Setters#setters>): These functions set the player's attribute at that tick, for example speed, position, and angle.
 4. **Calculation Functions**: These functions perform calculations other than movement, for example, finding the minimum speed required to land a jump.
