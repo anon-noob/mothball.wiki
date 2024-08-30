@@ -69,7 +69,7 @@ setposx(
 
 Sets the player's X position.
 
-## Setpos and (`|`)
+## Setpos and `|`
 ```py
 # Other Aliases: pos, xz
 setpos(
