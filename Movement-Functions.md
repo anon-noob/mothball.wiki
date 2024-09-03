@@ -257,7 +257,7 @@ In game, the player must be sprinting on the tick before they sneak in order to 
 stop(
   duration: int = 1,
   *,
-  slip: int = None
+  slip: float = None
 )
 ```
 
