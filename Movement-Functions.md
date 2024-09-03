@@ -22,7 +22,7 @@ Since multiple functions share the same arguments, here will be an explanation f
 
 If no value is provided to arguments that default to `None`, then it will use the default attributed values that the player has. For example, if the default rotation is set to `3.4`, then any time the `rotation` argument is not explicitly stated, it will default to `None`, which will tell Mothball to use the default attributed value, in this case, `3.4`.
 
-It is important to understand that the arguments `rotation`, `slip`, `speed`, and `slow` does NOT update the default attributes. For example, `slow(1) walk sprint(slow=0) sneak` is equivalent to walk(slow=1) sprint sneak(slow=1)`.
+It is important to understand that the arguments `rotation`, `slip`, `speed`, and `slow` does NOT update the default attributes. For example, `slow(1) walk sprint(slow=0) sneak` is equivalent to `walk(slow=1) sprint sneak(slow=1)`.
 
 ### Prepending Negatives and Appending Inputs
 All movement functions can be appended with inputs using the syntax `function.inputs` where `inputs` is a combination of `wasd`. For example, `walk.sd`.
