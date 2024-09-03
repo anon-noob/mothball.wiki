@@ -18,7 +18,7 @@ Since multiple functions share the same arguments, here will be an explanation f
 |rotation|float|None|Sets the player's rotation (also known as the angle they are facing) for just that function. It does not update the default rotation. For that, see the appropiate setter functions.|
 |slip|float ≥ 0|None|(KEYWORD ONLY ARGUMENT) Sets the ground slipperiness for just that function. It does not update the default ground slipperiness. For that, see `setslip()`|
 |speed|int ≥ 0|None|(KEYWORD ONLY ARGUMENT) Sets the speed potion amplifier for just that function. It does not update the default potion effects. For that, see `speed()`|
-|slow|int ≥ 0|None|(KEYWORD ONLY ARGUMENT) Sets the slowness potion amplifier for just that function. It does not update the default potion effects. For that, see `slow()`. Note that slow 7 and beyond are equivalent. See [here]<https://www.mcpk.wiki/wiki/Status_Effects> for an explanation.|
+|slow|int ≥ 0|None|(KEYWORD ONLY ARGUMENT) Sets the slowness potion amplifier for just that function. It does not update the default potion effects. For that, see `slow()`. Note that slow 7 and beyond are equivalent. See [here](<https://www.mcpk.wiki/wiki/Status_Effects>) for an explanation.|
 
 If no value is provided to arguments that default to `None`, then it will use the default attributed values that the player has. For example, if the default rotation is set to `3.4`, then any time the `rotation` argument is not explicitly stated, it will default to `None`, which will tell Mothball to use the default attributed value, in this case, `3.4`.
 
