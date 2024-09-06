@@ -157,3 +157,5 @@ Prints `string` to the output, particularly useful for organizing and detailing 
 To print commas, place a `\` before the comma. For example, `print(hey\, u cute)`
 
 Because this is a discord bot, pings are disabled and links will not print. Additionally, you cannot use this function more than 3 times inside the `repeat` function (and for what purpose in the first place).
+
+I don't know why you would do this but prepending with a `-` will print the string backwards, so `-print(hey there)` outputs `ereht yeh`.
