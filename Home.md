@@ -70,3 +70,8 @@ There are 4 types of functions.
 2. [**Output Functions**](<https://github.com/anon-noob/mothball/wiki/Output-Functions#output-functions>): These functions output information, such as the current position or speed.
 3. [**Setters**](<https://github.com/anon-noob/mothball/wiki/Setters#setters>): These functions set the player's attribute at that tick, for example speed, position, and angle.
 4. [**Calculators**](<https://github.com/anon-noob/mothball/wiki/Calculators#calculators>): These functions perform calculations other than movement, for example, finding the minimum speed required to land a jump.
+
+## Usage Tutorial
+It is recommended that you have some experience playing and strategizing minecraft parkour in order to understand how to use Mothball. While Minecraft is the physical universe, Mothball abstractifies Minecraft movement down to its pure numbers. Understanding Mothball sequences and outputs will be important in order to turn the abstraction back into the physical Minecraft universe.
+
+Feeling brave? Click here for the tutorial [INSERT LINK HERE].
