@@ -3,10 +3,19 @@
 Mothball is a discord bot but also a powerful tool to calculate Minecraft movement with high precision without having to open Minecraft. In particular, Mothball is used in parkour, from running quick calculations to strategizing difficult jumps. To run Mothball calculations, first add it to your desired discord server!
 
 ## Commands
-All Mothball commands start with a semicolon `;`. Below are Mothball's commands.
+All Mothball commands start with a semicolon `;`. Below are Mothball's simulation commands.
 
 - `;simulate` (or `;sim` or `;s`): Simulates the sequence of functions and displays the output.
 - `;history` (or `;h`): Simulates the sequence of functions and displays tick by tick results.
+- `;then`: Reply to a simulation for it to work. `;then` will continue the simulation where the replied message left off.
+- `;thenh`: combination of `;then` and `;history`
+- `;height`: see `height()`
+- `;ji`: see `ji()`
+
+And these are additional miscs.
+- `;love`: finds all compatible romantic interests (ONLY ONLINE, NO GUARANTEE OF WORKING IN REAL LIFE)
+- `;quote`: randomly selects and returns a random message from a channel.
+- `;version`: displays the Mothball version alongside recent updates.
 
 Here's what a full simualation would look like. Notice that it starts with `;s`.
 
