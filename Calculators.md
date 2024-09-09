@@ -135,6 +135,8 @@ xz_speedreq(
 
 The 2-axis version of the `speedreq` functions.
 
+[Add height and blip and ji here]
+
 ## Possibilities
 ```py
 # Other Aliases: zposs, poss
