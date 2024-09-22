@@ -137,10 +137,9 @@ Similar to `sj` and `sj45`, `stfj(duration)` is equivalent to `stfj sa45(duratio
 #### Sneak sprint jump 45s
 `snsj45(duration)` is equivalent to `snsj45 sa45(duration - 1)` However, you might notice that it is not equivalent to `snsj sa45(duration - 1)` and that's because `snsj45 != snsj`. It turns out that sneak sprint jumping with strafe is stronger than without strafe, hence `snsj45` will find the best angle to jump at, with the remaining airborn ticks facing 45.
 
-In this case, facing about $9.11$ degrees is optimal. Keep in mind that this optimal angle is only true for this specific circumstance. Even if the player has speed 4 and slow 3 combined (99% of normal (ground) speed), the optimal angle will be different!
+In this case, facing about $9.11$ degrees is optimal. Keep in mind that this optimal angle is only true for this specific circumstance. Even if the player has speed 1, the optimal angle will be different!
 
 ![snsj](https://github.com/user-attachments/assets/6cb56e76-7bca-4407-9404-4a3db0767278)
 ![snsj.wa](https://github.com/user-attachments/assets/0bed7b93-9cb4-4c60-a944-80bb065948d9)
 ![snsj45](https://github.com/user-attachments/assets/637383dc-a6d0-4113-a685-db0d702d5397)
 
-but here
