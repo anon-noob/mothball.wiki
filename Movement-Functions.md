@@ -146,7 +146,7 @@ After jump, the player is airborn. Equivalent to `wj(1) wa(duration - 1)`.
 ## Sprintjump
 ```py
 # Other Aliases: sj
-walkjump(
+sprintjump(
   duration: int = 1,
   rotation: float = None,
   *,
