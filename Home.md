@@ -5,21 +5,25 @@ Mothball is a discord bot but also a powerful tool to calculate Minecraft moveme
 ## Commands
 All Mothball commands start with a semicolon `;`. Below are Mothball's simulation commands.
 
-- `;simulate` (or `;sim` or `;s`): Simulates the sequence of functions and displays the output.
+- `;simulate` (or `;sim` or `;s`): Simulates the sequence of functions and displays the output in color.
+  - Use `;ns` (no color simulate) to display outputs without color.
 - `;history` (or `;h`): Simulates the sequence of functions and displays tick by tick results.
 - `;then`: Reply to a simulation for it to work. `;then` will continue the simulation where the replied message left off.
 - `;thenh`: combination of `;then` and `;history`
 - `;height`: see `height()`
 - `;ji`: see `ji()`
+- `;version`: displays the Mothball version alongside recent updates.
 
 And these are additional miscs.
 - `;love`: finds all compatible romantic interests (ONLY ONLINE, NO GUARANTEE OF WORKING IN REAL LIFE)
 - `;quote`: randomly selects and returns a random message from a channel.
-- `;version`: displays the Mothball version alongside recent updates.
 
 Here's what a full simualation would look like. Notice that it starts with `;s`.
 
 **Example:** `;s bwmm(5, sj(12) sj45(12)) | sj45(12) zb`
+
+An example simulation of mothball.
+![Picture of an example usage of mothball](https://github.com/user-attachments/assets/9d11be95-edeb-4480-8962-3f287abcd7f2)
 
 ## Functions and its Syntax
 Everything that precedes the initial command (such as `;s` or `;h`) are all functions. The syntax is `function[.<inputs>][(<*args>)]` where everything inside `[]` are optional. Let's break it down.
