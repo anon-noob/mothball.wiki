@@ -23,6 +23,7 @@ Here's what a full simualation would look like. Notice that it starts with `;s`.
 **Example:** `;s bwmm(5, sj(12) sj45(12)) | sj45(12) zb`
 
 An example simulation of mothball.
+
 ![Picture of an example usage of mothball](https://github.com/user-attachments/assets/9d11be95-edeb-4480-8962-3f287abcd7f2)
 
 ## Functions and its Syntax
