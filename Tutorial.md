@@ -239,10 +239,11 @@ Before we introduce the output functions, it is helpful to learn the different w
 The simplest unit is `displacement`, which is simply how far the player is from the starting point. When you open the **f3 menu** and look at your coords, you can calculate your displacement by simple subtraction. For example, if your z coordinate read $3.253$ at the start and your final z coordinate was $5.187$, then your displacement was $1.934$ units.
 
 To describe "block to block" jumps, we typically use the `blocks` unit. To convert from displacement $d$ to blocks $b$, we use the formula
-$$b = \begin{cases}
+
+$b = \begin{cases}
 d + 0.6 &d \geq 0 \\
 d - 0.6 &d < 0
-\end{cases}$$
+\end{cases}$
 
 Realistically, this only works when $|d| \geq 0.6$
 
@@ -251,10 +252,11 @@ Okay but what does this $4$ blocks = $3.4$ units of displacement represent in Mi
 ![image](https://github.com/user-attachments/assets/d85d5040-1e06-4dc9-9593-f9595afc3c42)
 
 To describe momentum, we typically use the uniut "blocks of momentum" or "mm" for short. To convert from displacement $d$ to momentum $m$, we use the formula
-$$m = \begin{cases}
+
+$m = \begin{cases}
 d - 0.6 &d \geq 0 \\
 d + 0.6 &d < 0
-\end{cases}$$
+\end{cases}$
 
 Realistically, this only works when $|d| \geq 0.6$
 
