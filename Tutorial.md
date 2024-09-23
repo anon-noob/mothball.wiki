@@ -177,7 +177,7 @@ Recall that almost all movement functions has a `rotation` arguemnt. If we wante
 
 However, doing this does not set our default rotation to -69. In other words, the rest of the simulation will be calculated while facing 0. In mothball syntax, `;s w(5,-69) wa(3,-69)` is **NOT** equivalent of `;s w(5,-69) wa(3)` because the `wa(3)` will not be facing -69.
 
-#### `Face` and
+#### `Face` and `Anglequeue`
 We can change the default rotation using the setter function `face` (its alias is `f`). Doing `;s f(1.5) sj sa(1,3) sa.wd` is equivalent to `;s sj(1,1.5) sa(1,3) sa.wd(1,1.5)`. Note that the `sa(1,3)` overrides the default facing just for that function.
 
 Of course, we can change the default rotation any time we wish.
@@ -198,3 +198,66 @@ aq(1,2,3,4,5,6,7,8,9,10,11,12) sj(12) sn(2)
 
 the `sn(2)` function is executed while facing 12.
 
+#### `Turn` and `Turnqueue`
+The other way to change the default rotation is by using the `turn` function. Whereas `face(angle)` sets the default rotation to `angle`, `turn(angle)` will **add** to the default rotation and set it as default. And of course, `turnqueue` is the `anglequeue` version of `turn`. Hence,
+```
+aq(1,2,3,5,8,13,21) sj(10)
+
+# is equivalent to #
+
+tq(1,1,1,2,3,5,8) sj(10)
+```
+
+> **Recommendation:** For the sake of your sanity, please try to **NOT** combine `anglequeue` and `turnqueue` together. What will happen is that both `anglequeue` and `turnqueue` will be applied with `anglequeue` taking priority over `turnqueue`.
+
+### Set Position and Velocity
+Probably one of the most common things you'll do in your simulations is setting your position whenever and whereever.
+
+To set your x or z position, use the functions `setposx` and `setposz` (aliases `x` and `z` respectively). For example, `sj(12) z(0) sj(13)`
+
+You can also use the vertical line `|` which resets the player's position, that is, `|` is equivalent to `x(0) z(0)`
+
+Likewise, you can set your velocity to any value, anywhere, and anytime you want using `vx` and `vz`. For example, `s(2) vz(0.2) sj(12)`
+
+### Set Output Precision
+Use `precision` or `pre` to set the number of decimal places that will be displayed, defaults to 6.
+
+### Other Setter Functions
+Well you don't need much explanation, its essentially the same idea. The setter functions set the default attribute for the rest of the simulation unless otherwise stated. For example,
+```
+;s slip(0.98) sj(12) sj(12) slip(0.6) sj(12)
+# is equivalent to #
+;s slip(0.98) sj(12) sj(12) sj(12, slip=0.6)
+```
+
+## Using Output Functions
+What's the point in running simulations when you don't utilize output functions? These functions display important information, and you can use as many as you need at any point in the simulation.
+
+### Preamble - Converting between `blocks`, `displacement`, and `momentum`
+Before we introduce the output functions, it is helpful to learn the different ways we measure distance in Minecraft.
+
+The simplest unit is `displacement`, which is simply how far the player is from the starting point. When you open the **f3 menu** and look at your coords, you can calculate your displacement by simple subtraction. For example, if your z coordinate read $3.253$ at the start and your final z coordinate was $5.187$, then your displacement was $1.934$ units.
+
+To describe "block to block" jumps, we typically use the `blocks` unit. To convert from displacement $d$ to blocks $b$, we use the formula
+$$b = \begin{cases}
+d + 0.6 &d \geq 0 \\
+d - 0.6 &d < 0
+\end{cases}$$
+
+Realistically, this only works when $|d| \geq 0.6$
+
+Okay but what does this $4$ blocks = $3.4$ units of displacement represent in Minecraft?
+
+![image](https://github.com/user-attachments/assets/d85d5040-1e06-4dc9-9593-f9595afc3c42)
+
+To describe momentum, we typically use the uniut "blocks of momentum" or "mm" for short. To convert from displacement $d$ to momentum $m$, we use the formula
+$$m = \begin{cases}
+d - 0.6 &d \geq 0 \\
+d + 0.6 &d < 0
+\end{cases}$$
+
+Realistically, this only works when $|d| \geq 0.6$
+
+Okay but what does this $1$ block of mm = $1.6$ units of displacement represent in Minecraft?
+
+![image](https://github.com/user-attachments/assets/d96f5d19-c40c-4465-bbde-37c8f0846cd9)
