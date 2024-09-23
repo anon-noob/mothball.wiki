@@ -143,3 +143,58 @@ In this case, facing about $9.11$ degrees is optimal. Keep in mind that this opt
 ![snsj.wa](https://github.com/user-attachments/assets/0bed7b93-9cb4-4c60-a944-80bb065948d9)
 ![snsj45](https://github.com/user-attachments/assets/637383dc-a6d0-4113-a685-db0d702d5397)
 
+> ### Recommended Practices
+> While Mothball doesn't prevent you from doing absurd things such as `stop45.wd` (how do you 45 with `wd` and not move!?), you should probably follow these practices to avoid confusion and unintended behaviors. If you do try any of these ***sacrilegious*** pracitces, consequences will never be the same.
+> 
+> Please, **DO NOT**:
+> - Append inputs to a `45`ed function, such as `w45.wd`, or to the `stfj` function
+> - Negate any function that already has inputs explicitly appended, such as `-sj.wd`
+> - Append inputs or `45`-ify any of the `stop` function
+
+## Using Setter Functions
+They way every simulation works is by moving a `Player` object. This player object has attributes that affect how it is moved. Below are a list of the relevant attributes.
+|`Player` Attributes|Purpose|
+|-|-|
+|z|the player's z position|
+|x|the player's x position|
+|vz|the player's z velocity|
+|vx|the player's x velocity|
+|rotation|the player's default rotation (or "the angle the player faces")|
+|slip|the player's default ground slipperiness|
+|inertia|the player's inertia threshold|
+|speed|the player's speed potion amplifier|
+|slow|the player's slow potion amplifier|
+|air sprint delay|whether the player's sprint activation is delayed while midair|
+|precision|the precision, or decimal places, the output displays|
+
+Whenever a function is omitted, it will use the default value that was set. For example, all movement functions have the `duration` argument default to `1`. However, the `rotation` argument does not need to be explicitly stated, which tells mothball to use the player's default rotation.
+
+Mothball has Setter Functions which literally "set" default attributes for the rest of the simulation, unless otherwise overridden.
+
+---
+### Dealing with Angles
+Recall that almost all movement functions has a `rotation` arguemnt. If we wanted to simulate walking with `w` for 5 ticks facing -69 degrees, we simply do `w(5, -69)`
+
+However, doing this does not set our default rotation to -69. In other words, the rest of the simulation will be calculated while facing 0. In mothball syntax, `;s w(5,-69) wa(3,-69)` is **NOT** equivalent of `;s w(5,-69) wa(3)` because the `wa(3)` will not be facing -69.
+
+#### `Face` and
+We can change the default rotation using the setter function `face` (its alias is `f`). Doing `;s f(1.5) sj sa(1,3) sa.wd` is equivalent to `;s sj(1,1.5) sa(1,3) sa.wd(1,1.5)`. Note that the `sa(1,3)` overrides the default facing just for that function.
+
+Of course, we can change the default rotation any time we wish.
+
+But now let's say you have multiple angles that you want to turn to each tick. Sure, you can do 
+```
+sj(1,1) sa(1,2) sa(1,3) sa(1,4) ... sa(1, 12) # you get the point
+```
+but that is quite a lot of leg work. Instead, ew use `anglequeue`, or its alias `aq`. The `aq` function takes as many comma-separated numbers and queues up those numbers which will be used as the default facing for subsequent ticks. This means we could rewrite the above simulation as
+```
+aq(1,2,3,4,5,6,7,8,9,10,11,12) sj(12)
+```
+
+and as a bonus, it **changes** the default rotation, so
+```
+aq(1,2,3,4,5,6,7,8,9,10,11,12) sj(12) sn(2)
+```
+
+the `sn(2)` function is executed while facing 12.
+
