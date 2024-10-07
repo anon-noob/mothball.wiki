@@ -240,7 +240,8 @@ The simplest unit is `displacement`, which is simply how far the player is from 
 
 To describe "block to block" jumps, we typically use the `blocks` unit. To convert from displacement $d$ to blocks $b$, we use the formula
 
-$$b = \begin{cases}d + 0.6 &d \geq 0 \\ d - 0.6 &d < 0\end{cases}$$
+$$b = \begin{cases}d + 0.6 &d \geq 0 \\ 
+d - 0.6 &d < 0\end{cases}$$
 
 Realistically, this only works when $|d| \geq 0.6$
 
@@ -250,7 +251,8 @@ Okay but what does this $4$ blocks = $3.4$ units of displacement represent in Mi
 
 To describe momentum, we typically use the uniut "blocks of momentum" or "mm" for short. To convert from displacement $d$ to momentum $m$, we use the formula
 
-$$m = \begin{cases}d - 0.6 &d \geq 0 \\ d + 0.6 &d < 0\end{cases}$$
+$$m = \begin{cases}d - 0.6 &d \geq 0 \\ 
+d + 0.6 &d < 0\end{cases}$$
 
 Realistically, this only works when $|d| \geq 0.6$
 
