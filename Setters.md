@@ -202,9 +202,6 @@ var(
 
 Assign a new variable named `name` to the value `input`. Mothball will automatically detect if `input` is a number or a string. For example, calling `var(m, 2 + 4)` assigns `m` to the value `6`. Variables persist across discord servers and channels until Mothball restarts.
 
-> ### Known Bugs
-> Currently, it is not possible to self reference variables in assignment. That means that if you do `var(a, 1)`, you cannot do `var(a, a + 1)`. Instead, a completely new variable will need to be made.
-
 ## Define
 ```py
 # Other Aliases: def
