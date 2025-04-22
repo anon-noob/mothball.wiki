@@ -27,7 +27,7 @@ An example simulation of mothball.
 ![Picture of an example usage of mothball](https://github.com/user-attachments/assets/9d11be95-edeb-4480-8962-3f287abcd7f2)
 
 ## Functions and its Syntax
-Everything that precedes the initial command (such as `;s` or `;h`) are all functions. The syntax is `function[.<inputs>][(<*args>)]` where everything inside `[]` are optional. Let's break it down.
+Everything that precedes the initial command (such as `;s` or `;h`) are all functions. The syntax is `function{.<inputs>}{[modifiers]}{(<*args>)}` where everything inside `{}` are optional. Let's break it down.
 
 ### Calling a Function
 `function` is simply the function name. In Mothball, you don't need parenthesis to call a function. For example, `sprint` is equivalent to `sprint()`.
@@ -43,6 +43,13 @@ These inputs are useful for simulations: `w`, `a`, `s`, `d`, `wa`, `wd`, `sa`, `
 > Some functions can have a dash `-` prepended, for example `-sprint.wd`. The `-` flips the inputs, so `-sprint.wd` is equivalent to `sprint.sa`. Likewise, `-sprint` is equivalent to `sprint.s`.
 > 
 > For the sake of clarity and readability, it is recommended to only use the - syntax as an alternative to `function.s` (unless you're calculating movement resulting from glitches).
+
+### Modifying movement
+`modifiers` denotes certain movement modifications. In particular, it is meant simulate any combination of the following: `water`, `lava`, `web`, (sword) `blocking`, and `ladder`.
+
+To add these modifiers, use the syntax `function[modifiers]`. For example, `sprint[water, web]`. Modifiers come after the inputs, so the syntax is `function.inputs[modifiers]`. For example, `walkair.sd[blocking]`.
+
+As a bonus fact, combining `water` and `lava` is equivalent to just `water`.
 
 ### Adding Arguments
 Normally you don't need to add arguments to be able to use functions, but adding arguments allows greater control and flexibility in your simulations. 
