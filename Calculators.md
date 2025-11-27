@@ -244,4 +244,4 @@ xinertialistener(
 )
 ```
 
-While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the z speed.
+While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the x speed.
