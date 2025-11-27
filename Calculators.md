@@ -30,7 +30,7 @@ If the strat runs into inertia while being performed with the optimal speed, the
 
 Outputs the speed required and the resulting distance.
 
-By default, it assumes the player starts on the ground. Prefix it with `stopair` to indicate starting while midair, or `stopwater` to indicate starting in water. For example, `sta bwmm(2, sj(12))`
+By default, it assumes the player starts on the ground. Prefix it with the desired movement function to indicate the starting conditions. For example, use `sta` to indicate that the speed found must be done in air. The simulation is therefore: `sta bwmm(2, sj(12))`
 
 ## X_bwmm
 ```py
@@ -70,7 +70,7 @@ If the strat runs into inertia while being performed with the optimal speed, the
 
 Outputs the speed required and the resulting distance.
 
-By default, it assumes the player starts on the ground. Prefix it with `stopair` to indicate starting while midair, or `stopwater` to indicate starting in water. For example, `stwt inv(2, sj(12))`
+By default, it assumes the player starts on the ground. Prefix it with the desired movement function to indicate the starting conditions. For example, use `st[block]` to indicate that the speed found must be done on the ground while sword blocking. The simulation is therefore: `st[block] inv(2, sj(12))`. I am not sure when this specific initial condition is actually useful though...
 
 ## X_inv
 ```py
@@ -110,7 +110,7 @@ If the strat runs into inertia while being performed with the optimal speed, the
 
 Outputs the speed required and the resulting distance.
 
-By default, it assumes the player starts on the ground. Prefix it with `stopair` to indicate starting while midair, or `stopwater` to indicate starting in water. For example, `sta speedreq(4, sj45(9))`
+By default, it assumes the player starts on the ground. Prefix it with the desired movement function to indicate the starting conditions. For example, use `sa[water]` to indicate that the optimal speed must be done inside water. The simulation is as follows: `sa[water] speedreq(4.125, sj45(11))`.
 
 ## X_speedreq
 ```py
@@ -135,7 +135,51 @@ xz_speedreq(
 
 The 2-axis version of the `speedreq` functions.
 
-[Add height and blip and ji here]
+## Jump Info
+```py
+# Other aliases: ji
+jumpinfo(
+  x: float = 4,
+  z: float = 3,
+)
+```
+
+Displays information about an `x` by `z` jump, including its absolute distance, and optimal angle.
+
+## Blip
+```py
+# No other alias
+blip(
+  num_blips: int = 1,
+  blip_height: float = 0.0625,
+  init_height: float = 0.0625,
+  *,
+  init_vy: float = 0.42,
+  inertia: float = 0.005,
+  jump_boost: int = 0
+)
+```
+
+Attempt to do `num_blips` blips, terminating early if a blip fails. The `blip_height` represents the elevation difference between the two blocks used for blipping. `init_height` represents which of the two block to start on. `init_vy` provides the initial player's y velocity, default 0.42, which is the initial y velocity of a normal jump. If inertia is not provided, it will use the current inertia threshold. The `jump_boost` keyword argument represents the player's jump boost potion amplifier, which is an integer from 0 (no effect) to 256 (max effect). Values above 127 do not accurately represent in game results.
+
+This function displays information on each blip.
+
+For an example of usage, consider a blip using a block and a carpet. The elevation difference is `0.0625`, so `blip_height = 0.0625`. If we want to start the blip from the carpet, then `init_height = 0.0625`. If we want to start from the block instead, then `init_height = 0`.
+
+## Height
+```py
+# No other alias
+height(
+  after_num_ticks: int = 12,
+  ceiling: float = None,
+  *,
+  inertia: float = 0.005,
+  jump_boost: int = 0
+)
+```
+
+Calculate the player's y position `after_num_ticks` after a jump. A ceiling can be provided (example, 3 block ceiling); default no ceiling. If inertia is not provided, it will use the current inertia threshold. The `jump_boost` keyword argument represents the player's jump boost potion amplifier, which is an integer from 0 (no effect) to 256 (max effect). Values above 127 do not accurately represent in game results.
+
 
 ## Possibilities
 ```py
@@ -179,3 +223,25 @@ The X axis version of `zpossibilities`.
 ```
 coming soon!
 ```
+
+## Z inertia listener
+```py
+# Other aliases: zil
+zinertialistener(
+  inputs: str = "sj45(12)",
+  tolerance: float = 0.002
+)
+```
+
+While executing `inputs`, display the velocity on ticks where the z speed hits or almost hits inertia with the tolerance. That is, display z speed if $|0.91 \times S \times Vz| < \text{inertia_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vz$ is the z speed.
+
+## X inertia listener
+```py
+# Other aliases: xil
+xinertialistener(
+  inputs: str = "sj45(12)",
+  tolerance: float = 0.002
+)
+```
+
+While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the z speed.
