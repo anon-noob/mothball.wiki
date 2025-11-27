@@ -233,7 +233,7 @@ zinertialistener(
 )
 ```
 
-While executing `inputs`, display the velocity on ticks where the z speed hits or almost hits inertia with the tolerance. That is, display z speed if $|0.91 \times S \times Vz| < \text{inertia_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vz$ is the z speed.
+While executing `inputs`, display the velocity on ticks where the z speed hits or almost hits inertia with the tolerance. That is, display z speed if $|0.91 \times S \times Vz| < \text{inertia\_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vz$ is the z speed.
 
 ## X inertia listener
 ```py
@@ -244,4 +244,4 @@ xinertialistener(
 )
 ```
 
-While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the z speed.
+While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia\_threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the z speed.
