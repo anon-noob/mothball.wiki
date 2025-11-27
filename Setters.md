@@ -142,6 +142,18 @@ Change the air sprint delay, which is present in 1.19.3-
 
 If air sprint delay is toggled on, activating and deactivating sprint in midair is 1 tick delayed.
 
+## Sneak Delay
+```py
+# Other Aliases: sndel
+sneakdelay(
+  sn_delay: bool = True
+)
+```
+
+Change the sneak delay, which is present in 1.20+.
+
+If sneak delay is toggled on, activating and deactivating sneak is 1 tick delayed.
+
 ## Inertia
 ```py
 # No Other Alias
