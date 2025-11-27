@@ -5,9 +5,11 @@ All movement functions have aliases, which means you can call the same function 
 
 ## Common Characteristics
 ### Normal and 45 Variants
-All movement functions have a normal variant and a 45 variant. The 45 variant will automatically 45 strafe and gain as much distance as possible. Simply append `45` after a function to make it a 45 variant, for example `walk` becomes `walk45`.
+All movement functions (except for stoppers) have a normal variant and a 45 variant. The 45 variant will automatically 45 strafe and gain as much distance as possible. Simply append `45` after a function to make it a 45 variant, for example `walk` becomes `walk45`.
 
 Unless otherwise stated, `function45` is equivalent to `function.wa(1,45)`. For example, `walk45` is equivalent to `walk.wa(1,45)`. 
+
+Any stopping movement, such as `stop`, `stopair`, and `stopjump`, do not have 45 equivalents because... well, there is no movement that is being inputted, therefore there is no acceleration.
 
 ### Common Arguments
 Since multiple functions share the same arguments, here will be an explanation for these arguments.
@@ -88,6 +90,18 @@ sneaksprint(
 
 In game, the player must be sprinting on the tick before they sneak in order to be able to `sneaksprint`.
 
+## Stop
+```py
+# Other Aliases: st
+stop(
+  duration: int = 1
+  *,
+  slip: float = None
+)
+```
+
+In game, the player is not inputting any movement while on the ground. The player might be still moving due to residual momentum, but is not accelerating.
+
 ## Walkair
 ```py
 # Other Aliases: wa
@@ -128,6 +142,16 @@ sneaksprintair(
 
 In game, the player must be sprinting on the tick before they sneak in order to be able to `sneaksprintair`. This also includes sprint air delay.
 
+## Stopair
+```py
+# Other Aliases: sta
+stopair(
+  duration: int = 1
+)
+```
+
+In game, the player is not inputting any movement while midair. The player might be still moving due to residual momentum, but is not accelerating.
+
 ## Walkjump
 ```py
 # Other Aliases: wj
@@ -166,7 +190,7 @@ After jump, the player is airborn. Equivalent to `sj(1) sa(duration - 1)`.
 sneakjump(
   duration: int = 1,
   rotation: float = None,
-  *
+  *,
   slip: float = None
   speed: int = None,
   slow: int = None
@@ -174,6 +198,19 @@ sneakjump(
 ```
 
 After jump, the player is airborn. Equivalent to `snj(1) sna(duration - 1)`.
+
+## Stopjump
+```py
+# Other Aliases: stj
+stopjump(
+  duration: int = 1,
+  *,
+  slip: float = None
+)
+```
+
+The player jumps without WASD. After jump, the player is airborn. Equivalent to `stj(1) sta(duration - 1)` and also `st(1) sta(duration - 1)`.
+
 
 ## Sneaksprintjump (1.14+ Only)
 ```py
