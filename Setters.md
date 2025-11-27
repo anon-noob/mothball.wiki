@@ -59,6 +59,26 @@ setposz(
 
 Sets the player's Z position.
 
+## Addx
+```
+# No Other Alias
+addx(
+  x: float = 0
+)
+```
+
+Add to the player's X position.
+
+## Addz
+```
+# No Other Alias
+addz(
+  z: float = 0
+)
+```
+
+Add to the player's Z position.
+
 ## Setposx
 ```py
 # Other Aliases: posx, x
