@@ -245,3 +245,27 @@ xinertialistener(
 ```
 
 While executing `inputs`, display the velocity on ticks where the x speed hits or almost hits inertia with the tolerance. That is, display x speed if $|0.91 \times S \times Vx| < \text{inertia threshold} + |\text{tolerance}|$ where $S$ is the slipperiness, and $Vx$ is the x speed.
+
+## Taps
+```
+# No Other Alias
+taps(
+  sequence_or_number: str | int = ""
+)
+```
+
+Syntax: `taps(seq1[, count1], seq2[, count2], ...)`
+
+Runs each sequence until the player fully stops **on the ground**, or based on the last executed movement function.
+    
+Sequences can be provided as standalone arguments which will run once, or it can have a number following it, indicating how many times to execute it.
+
+**NOTE 1:** Sneak delay is toggled off while executing taps.
+
+**NOTE 2:** To do air taps, provide all necessary air ticks, for example `taps(stj sa sta(10))` is not the same as `taps(sa)`
+
+Example: `taps(sneak, 3)`. Execute `sneak` and stop moving until the player is stationary, for a total of 3 times. In parkour notation, this is equivalent to "3st W" or "3 shift tap W"
+
+Example: `taps(walk, stj sneakair sta(10), 2)` executes `walk` once and `stj sneakair sta(10)` twice. In parkour notation, "1ut W 2ast W".
+
+Example: `taps(walk[water](5))` walk while in water for 5t, then stops in water since the player was in water.
