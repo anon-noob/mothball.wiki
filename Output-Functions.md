@@ -134,28 +134,49 @@ outvx(
 
 Outputs the player's X velocity.
 
+## Outangle
+```py
+# Other Aliases: outa, outfacing, outf
+outangle(
+  zero: float = 0,
+  label: str = "facing"
+)
+```
+
+Outputs the player's current facing. 
+
+## Outturn
+```py
+# Other Aliases: outt
+outturn(
+  zero: float = 0,
+  label: str = "turn"
+)
+```
+
+Outputs the player's last turn. 
+
 ## Macro
 ```py
 # No Other Alias
 macro(
-  name: str = "a"
+  name: str = "a",
+  formatting: Literal["mpk", "cyv"] = "mpk"
 )
 ```
 
-Outputs an MPK mod macro named `name.csv`. This does NOT support the creation of cyv client macros. 
+Outputs a macro named `name.csv`. Default output is in mpk csv format, used in [MPK Mod](https://github.com/kurrycat2004/MpkMod). Set formatting to `cyv`, (example: `macro(my_macro, cyv)`) to output in cyv json format, used for cyv clients.
 
-## Println
+## Print
 ```py
-# Other Aliases: print
-println(
+# No Other Alias
+print(
   string: str = "\n"
 )
 ```
 
-Prints `string` to the output, particularly useful for organizing and detailing your outputs. `println` will always end with a newline.
+Prints `string` to the output, particularly useful for organizing and detailing your outputs. `print` will always end with a newline.
 
 To print commas, place a `\` before the comma. For example, `print(hey\, u cute)`
 
-Because this is a discord bot, pings are disabled and links will not print. Additionally, you cannot use this function more than 3 times inside the `repeat` function (and for what purpose in the first place).
-
-I don't know why you would do this but prepending with a `-` does not print the string backwards, but maybe it will be supported, so `-print(hey there)` would output `ereht yeh`.
+Because this is a discord bot, pings are disabled and links will not print. Additionally, you cannot use this function more than 100 times inside the `repeat` function (and for what purpose in the first place? the discord mods wouldn't be very happy yknow).
