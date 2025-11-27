@@ -1,7 +1,9 @@
 # Movement Functions
-Movement functions move the player through various means. Currently, Mothball supports sprinting, sneaking, and jumping on ground, air, and water movement (it does not support 1.13+ swimming).
+Movement functions move the player through various means. Currently, Mothball supports sprinting, sneaking, jumping on ground, air, as well as water, lava, ladder/vines, sword block / shielding, soulsand, and web movement (it does not support 1.13+ pitch-based swimming).
 
 All movement functions have aliases, which means you can call the same function with different names.
+
+Each movement function can have modifiers `water, lava, ladder, block, web`. Place modifiers inside square brackets `[]` separated by commas. They go after the function, after the inputs (WASD), and before the main arguments in parenthesis. For example, `walk[water, block](3)`.
 
 ## Common Characteristics
 ### Normal and 45 Variants
