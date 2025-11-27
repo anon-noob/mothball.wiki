@@ -13,7 +13,7 @@ repeat(
 Executes `sequence` `count` times. For example, `r(sj(2) outz,3)` is equivalent to `sj(2) outz sj(2) outz sj(2) outz`
 
 > ### Limitations
-> Because this is a discord bot, `println` or `print` cannot be used inside the `repeat` function no more than 3 times.
+> Because this is a discord bot, `print` cannot be used inside the `repeat` function no more than 100 times in one simulation. It is up to whoever hosting the bot to determine if and where massive print operations can occur. Links will not be printed, and pings will not ping the target.
 
 ## Z_bwmm
 ```py
