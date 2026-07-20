@@ -92,6 +92,15 @@ There are 4 types of functions.
 3. [**Setters**](<https://github.com/anon-noob/mothball/wiki/Setters#setters>): These functions set the player's attribute at that tick, for example speed, position, and angle.
 4. [**Calculators**](<https://github.com/anon-noob/mothball/wiki/Calculators#calculators>): These functions perform calculations other than movement, for example, finding the minimum speed required to land a jump.
 
+## Syntax Sugars
+These might be useful in some simulations.
+
+- Anytime you can enter text to be outputted, you can use curly braces `{}` to evaluate a value. For instance, every simulation has `px` defined to be `0.0625`, so you can type `print(A pixel is {px} blocks)`. This is similar to python f-strings.
+
+- You can use the syntax `{} @ {}` or `{} at {}` to separate the main mothball sequences and the outputs and setters. The first curly braces takes anny normal mothball sequence. The second is formatted similarly to a python dictionary. It follows the syntax `number: mothballsequence` separated by commas, where `number` represents at what tick to execute. Note that only movement functions will increment the tick. The `mothballsequence` is recommended to be for setters and outputs. 
+
+    An example: `{s(6)} @ {2: z(0), 5: outvz print(done)}` is equivalent to `s(2) z(0) s(3) outvz print(done) s(1)`
+
 ## Usage Tutorial
 It is recommended that you have some experience playing and strategizing minecraft parkour in order to understand how to use Mothball. While Minecraft is the physical universe, Mothball abstractifies Minecraft movement down to its pure numbers. Understanding Mothball sequences and outputs will be important in order to turn the abstraction back into the physical Minecraft universe.
 
